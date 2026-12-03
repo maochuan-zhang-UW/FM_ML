@@ -1,4 +1,4 @@
-Table S1. Station-wise P-wave first-motion polarity accuracy (%) on the synthetic benchmark data set, for four published deep-learning classifiers and the cross-correlation method. Accuracies are measured against the manually verified template polarities.
+Table S2. Station-wise P-wave first-motion polarity accuracy (%) on the synthetic benchmark data set, for four published deep-learning classifiers and the cross-correlation method. Accuracies are measured against the manually verified template polarities.
 
 | Method | AXAS1 | AXAS2 | AXCC1 | AXEC1 | AXEC2 | AXEC3 | AXID1 | Average |
 |---|---|---|---|---|---|---|---|---|

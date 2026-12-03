@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use this software or the trained models, please cite them as below."
+title: "AxialPolCap: deep-learning P-wave polarity classification and focal mechanisms at Axial Seamount"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Maochuan
+    affiliation: "School of Oceanography, University of Washington"
+    email: mczhang8@uw.edu
+  - family-names: Denolle
+    given-names: Marine
+    affiliation: "Department of Earth and Space Sciences, University of Washington"
+  - family-names: Wilcock
+    given-names: William S. D.
+    affiliation: "School of Oceanography, University of Washington"
+  - family-names: Waldhauser
+    given-names: Felix
+    affiliation: "Lamont-Doherty Earth Observatory, Columbia University"
+  - family-names: Wang
+    given-names: Kaiwen
+    affiliation: "Institute of Geology and Geophysics, Chinese Academy of Sciences"
+  - family-names: Tolstoy
+    given-names: Maya
+    affiliation: "School of Oceanography, University of Washington"
+  - family-names: Tan
+    given-names: Yen Joe
+    affiliation: "Department of Earth and Environmental Sciences, The Chinese University of Hong Kong"
+# PLACEHOLDER: replace with the software DOI minted by the Zenodo release of this repository
+doi: 10.5281/zenodo.0000000
+repository-code: "https://github.com/maochuan-zhang-UW/FM_ML"
+license:
+  - MIT
+  - GPL-3.0-or-later   # the 23 transfer-learning weights, see 06-models/NOTICE.md
+keywords:
+  - seismology
+  - first-motion polarity
+  - focal mechanisms
+  - deep learning
+  - ocean-bottom seismometers
+  - Axial Seamount
+references:
+  - type: dataset
+    title: "AxialPolCap input data and results (data archive)"
+    doi: 10.5281/zenodo.24615225
+    authors:
+      - family-names: Zhang
+        given-names: Maochuan
+  - type: article
+    title: "PolarCAP–A deep learning approach for first motion polarity classification of earthquake waveforms"
+    doi: 10.1016/j.aiig.2022.08.001
+    journal: "Artificial Intelligence in Geosciences"
+    volume: 3
+    start: 46
+    end: 52
+    year: 2022
+    authors:
+      - family-names: Chakraborty
+        given-names: Megha
+  - type: article
+    title: "SKHASH: a Python package for computing earthquake focal mechanisms"
+    doi: 10.1785/0220230329
+    journal: "Seismological Research Letters"
+    volume: 95
+    issue: 4
+    start: 2519
+    end: 2526
+    year: 2024
+    authors:
+      - family-names: Skoumal
+        given-names: Robert J.
+      - family-names: Hardebeck
+        given-names: Jeanne L.
+      - family-names: Shearer
+        given-names: Peter M.

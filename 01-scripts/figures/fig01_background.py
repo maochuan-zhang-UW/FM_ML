@@ -118,8 +118,8 @@ def panel_a(fig, rim, colormap):
     ax.plot([-130.0438, -130.0438, -129.9649, -129.9649, -130.0438],
             [45.9142, 45.9952, 45.9952, 45.9142, 45.9142], "b-", lw=2)
     fiss = []
-    for f in ("Fissures2015/JdF:Axial_Clague/Axial-2015-fissures-points-geo-v2.txt",
-              "Fissures2011/JdF:Axial_Clague/Axial-2011-fissures-points-geo-v2.txt"):
+    for f in ("Fissures2015/JdF_Axial_Clague/Axial-2015-fissures-points-geo-v2.txt",
+              "Fissures2011/JdF_Axial_Clague/Axial-2011-fissures-points-geo-v2.txt"):
         fiss += grouped_lines(FILES / f)
     a98 = np.array([[float(v) for v in re.split(r"[,\s]+", ln.strip())[:3]]
                     for ln in open(FILES / "Axial-1998-Fissures.txt") if ln.strip()])

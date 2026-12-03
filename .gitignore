@@ -45,7 +45,20 @@ __pycache__/
 06-models/history/
 03-figs/draft_optionB/
 
-# Pretrained PolarCAP weights (Chakraborty et al. 2022) are not redistributed
+# Pretrained PolarCAP weights (Chakraborty et al. 2022): fetched from SAIPy (see README,
+# Environment). The transfer-learning weights derived from them are tracked, under
+# GPL-3.0-or-later (06-models/NOTICE.md)
 06-models/PolarCAP.h5
 06-models/checks/*.keras
-03-figs/draft_final/
+
+# 03-figs/ keeps only the manuscript figures (GJI_*) and the tables behind them
+03-figs/*
+!03-figs/GJI_*
+!03-figs/*.csv
+!03-figs/*.json
+!03-figs/*.md
+03-figs/GJI_Figure08_python.png
+
+# Run logs
+04-logs/
+*.log

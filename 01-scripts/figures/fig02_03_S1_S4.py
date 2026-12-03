@@ -844,7 +844,7 @@ def write_benchmark_table(outdir: Path) -> Path:
     ]
 
     lines = [
-        "Table S1. Station-wise P-wave first-motion polarity accuracy (%) on the "
+        "Table S2. Station-wise P-wave first-motion polarity accuracy (%) on the "
         "synthetic benchmark data set, for four published deep-learning classifiers "
         "and the cross-correlation method. Accuracies are measured against the "
         "manually verified template polarities.",
@@ -873,7 +873,7 @@ def write_benchmark_table(outdir: Path) -> Path:
         f"cross-correlation: {cc.mean():.1f}%.",
     ]
 
-    out = outdir / "TableS1_benchmark_accuracy.md"
+    out = outdir / "TableS2_benchmark_accuracy.md"
     out.write_text("\n".join(lines) + "\n")
     return out
 

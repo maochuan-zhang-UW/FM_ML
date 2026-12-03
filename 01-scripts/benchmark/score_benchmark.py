@@ -4,7 +4,7 @@
 Input: 02-data/raw/benchmark/A_wave_dB15_DT_CFM_EQP_PolCAP.mat, a struct array
 Felix (6,801 events, 7 stations) with the reference polarity Po_{STA} and the
 predictions of each pretrained model applied zero-shot (+1 up, -1 down, 0 no
-prediction), written by the scripts in benchmark/inference/:
+prediction), written by the scripts in benchmark/provenance/:
 
   DiTingMotion  PoML_W_{STA}   (Zhao et al. 2023)
   CFM           CFM_W_{STA}    (Messuti et al. 2023)
