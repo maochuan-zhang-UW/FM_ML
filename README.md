@@ -177,12 +177,29 @@ data and 96.8% with σ = 0.01 s shifts.
 | File | Content |
 |---|---|
 | `06-models/AxialPolCap_final.keras` (+ `.json`) | final AxialPolCap model, Section 3.3 |
-| `06-models/retrain_20261122/*.keras`, `*.json` | the 45 training runs behind Figs 4–7 and S3: per-epoch validation accuracy, trainable-parameter count and per-station test accuracy on the unshifted, σ = 0.01 s and σ = 0.02 s test sets |
+| `06-models/retrain_20261122/*.json` | the 45 training runs behind Figs 4–7 and S3: per-epoch validation accuracy, trainable-parameter count and per-station test accuracy on the unshifted, σ = 0.01 s and σ = 0.02 s test sets |
+| `06-models/retrain_20261122/*.keras` | weights of the same 45 runs: 22 trained from scratch (MIT) and 23 transfer-learning runs started from PolarCAP (GPL-3.0-or-later, see below) |
 | `06-models/checks/python_augmentation_scratch_s2.json` | scores of a model trained on Python-augmented data (pipeline check) |
 
 Run names follow `<training set>_<strategy>_s<seed>[_loso<station>]`. The strategies are
 `scratch`, `freezecls` (classifier frozen), `finetune` and `probe` (linear probing). The
 training sets are listed under **Pipeline**.
+
+| Figure | Runs |
+|---|---|
+| Fig. 4 | `TMSF_Tra_000_scratch_s{0,1,2}`, `TMSF_Tra_000_scratch_s0_loso<STA>` (7), `TMSF_Tra_000_freezecls_s{0,1,2}` |
+| Fig. 5 | `scratch` and `freezecls`, seeds 0–2, on `STEP`, `TMSF_Tra_000`, `STEP010` |
+| Fig. 6 | the Fig. 4 `scratch` and `freezecls` runs, scored on `TMSF_Val_001` and `TMSF_Val` |
+| Fig. 7 | `scratch` and `freezecls`, seeds 0–2, on `TMSF_Tra_001` and `TMSF_Tra_002s` |
+| Fig. S3 | `scratch`, `freezecls`, `finetune`, `probe`, seeds 0–2, on `TMSF_Tra_000` |
+
+`TMSF_Tra_001_finetune_s0` and `TMSF_Tra_001_probe_s0` are extra runs not shown in the paper.
+
+**Licence of the transfer-learning weights.** The 23 `probe`, `finetune` and `freezecls`
+models start from the pretrained PolarCAP weights, which are distributed with SAIPy under
+the GNU GPL version 3 or later. These 23 `.keras` files are therefore modified versions of
+PolarCAP and are released under GPL-3.0-or-later, not MIT; see `06-models/NOTICE.md` and
+`LICENSES/GPL-3.0-or-later.txt`.
 
 Load with `keras.models.load_model(path, compile=False)`; polarity probabilities are
 `model.predict(X)[1]` (class 0 = negative, 1 = positive), with each 64-sample window
@@ -220,7 +237,7 @@ which is drawn in MATLAB.
 | Figure S5 | `GJI_FigureS5.png` | `figS5_disagreement_map.py --exclude-templates` |
 | Figure S6 | `GJI_FigureS6.png` | `figS6_snr_map.py` |
 | Figure S7 | `GJI_FigureS7.png` | `figS7_kagan_histogram.py` |
-| Table S2 | `TableS1_benchmark_accuracy.md` | `fig02_03_S1_S4.py` |
+| Table S2 | `TableS2_benchmark_accuracy.md` | `fig02_03_S1_S4.py` |
 
 Figs 3 and S1 and Table S2 read `03-figs/benchmark_confusion_matrix.csv`, written by
 `benchmark/score_benchmark.py`; run that first. The cross-correlation row is a constant:
@@ -249,7 +266,7 @@ in `03-figs/training_strategy_numbers.json`.
   figures/                 one script per manuscript figure (see table above)
   checks/                  checks of the Python port against the archived MATLAB data
   benchmark/               benchmark scoring; provenance/ holds the scripts that ran the four models
-03-figs/                   figure outputs (GJI_* = manuscript versions)
+03-figs/                   manuscript figures (GJI_*) and the tables behind them
 06-models/                 trained Keras models and per-run results
 ```
 
@@ -271,7 +288,14 @@ conda activate axialpolcap
 Step 7 also needs SKHASH (Skoumal et al. 2024), cloned from
 <https://code.usgs.gov/esc/SKHASH> and passed with `--skhash <path>/SKHASH/SKHASH.py`.
 The transfer-learning runs of step 4 need the pretrained `PolarCAP.h5` of Chakraborty et
-al. (2022) in `06-models/` (or set `POLARCAP_H5`).
+al. (2022) in `06-models/` (or set `POLARCAP_H5`). It is published with SAIPy under
+GPL-3.0-or-later and has not changed since SAIPy commit `2cc8b306b521` (2023-08-17):
+
+```bash
+curl -L -o 06-models/PolarCAP.h5 \
+  https://raw.githubusercontent.com/srivastavaresearchgroup/SAIPy/2cc8b306b521/saipy/saved_models/PolarCAP.h5
+git hash-object 06-models/PolarCAP.h5   # expect 7ecbd9e955c0e1e3fbd36abf7ebe990694494e8e (307,736 bytes)
+```
 
 Notes:
 
@@ -310,4 +334,7 @@ Focal mechanisms are computed with SKHASH (Skoumal et al. 2024;
 
 ## License
 
-The code and trained models in this repository are released under the [MIT License](LICENSE).
+The code and the models trained from scratch are released under the [MIT License](LICENSE).
+The 23 transfer-learning weights in `06-models/retrain_20261122/` (`probe`, `finetune`,
+`freezecls`) are modified versions of the PolarCAP weights and are released under the
+[GNU GPL version 3 or later](LICENSES/GPL-3.0-or-later.txt); `06-models/NOTICE.md` lists them.

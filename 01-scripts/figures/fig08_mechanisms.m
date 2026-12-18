@@ -64,7 +64,7 @@ perLabel = {'Before', 'During', 'After'};
 % Matches the manuscript: normal blue, reverse red, strike-slip green,
 % oblique/unclassified black.
 % Only the three classifiable types are drawn; mechanisms the P/T/B-plunge
-% scheme leaves unclassified ('U', see Table S2) are omitted.
+% scheme leaves unclassified ('U', see Table S4) are omitted.
 typeKey  = {'N','R','S'};
 typeCol  = [0.00 0.20 0.90; 0.85 0.10 0.10; 0.00 0.60 0.20];
 typeName = {'Normal','Reverse','Strike-slip'};
